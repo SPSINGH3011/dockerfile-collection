@@ -1,0 +1,214 @@
+1. VM mein SSH se login 
+ssh satya@74.225.152.42
+s@tya@123456
+
+2. System update
+sudo apt update && sudo apt upgrade -y
+
+3. Docker install 
+sudo apt install docker.io -y
+
+4.Sudo ke bina Docker chalana
+sudo usermod -aG docker $USER
+Example: sudo usermod -aG docker satya
+
+5. Docker service ko start enable 
+sudo systemctl start docker
+sudo systemctl enable docker
+sudo systemctl status docker
+sudo systemctl restart docker
+sudo systemctl stop docker
+sudo systemctl disable docker
+sudo systemctl status docker
+6. Docker version check
+docker --version
+docker version
+docker info
+7. Docker hello-world image run karna   
+docker run hello-world
+8. Docker images check karna
+docker images   
+9. Docker containers check karna
+docker ps   
+docker ps -a
+10. Docker container ko stop karna
+docker stop <container id>
+11. Docker container ko start karna     
+docker start <container id>
+12. Docker container ko restart karna   
+docker restart <container id>
+13. Docker container ko delete karna
+docker rm <container id>
+14. Docker image ko delete karna
+docker rmi <image id>
+15. Docker container ke andar jana
+docker exec -it <container id> /bin/bash    
+16. Docker container ke andar se bahar aana
+exit
+17. Docker container ko detach karna
+Ctrl + P + Q
+18. Docker container ke andar file copy karna
+docker cp <local file path> <container id>:<container file path>
+19. Docker container ke andar se file copy karna
+docker cp <container id>:<container file path> <local file path>
+20. Docker image ko Docker Hub par push karna
+docker login    
+docker tag <image id> <dockerhub username>/<repository name>:<tag>
+docker push <dockerhub username>/<repository name>:<tag>    
+21. Docker Hub se image pull karna
+docker pull <dockerhub username>/<repository name>:<tag>
+22. Dockerfile se image build karna
+docker build -t <image name>:<tag> <path to Dockerfile>
+23. Docker container ko background mein run karna
+docker run -d <image name>:<tag>
+
+24. Docker container ko specific port par run karna
+docker run -d -p <host port>:<container port> <image name>:<tag>
+25. Docker container ko specific name dena  
+docker run -d --name <container name> <image name>:<tag>
+26. Docker container ke logs dekhna
+docker logs <container id>  
+27. Docker container ke real-time logs dekhna
+docker logs -f <container id>
+28. Docker container ke resource usage dekhna
+docker stats <container id> 
+29. Docker network create karna
+docker network create <network name>
+30. Docker container ko specific network par run karna
+docker run -d --network <network name> <image name>:<tag>
+31. Docker volume create karna
+docker volume create <volume name>
+32. Docker container ko specific volume par run karna
+docker run -d -v <volume name>:<container path> <image name>:<
+tag>/tag>
+33. Docker volume list dekhna   
+docker volume ls
+34. Docker volume delete karna  
+docker volume rm <volume name>
+35. Docker network list dekhna
+docker network ls
+36. Docker network delete karna
+
+docker network rm <network name>
+37. Sabhi stopped containers ko delete karna
+docker container prune
+38. Sabhi unused images ko delete karna
+docker image prune
+39. Sabhi unused volumes ko delete karna
+docker volume prune
+40. Sabhi unused networks ko delete karna
+docker network prune
+41. Sabhi unused resources ko delete karna
+docker system prune
+42. Docker Compose install karna
+sudo apt install docker-compose -y
+43. Docker Compose version check karna
+docker-compose --version
+44. Docker Compose file se services run karna
+docker-compose up -d
+45. Docker Compose file se services stop karna
+docker-compose down
+46. Docker Compose file se services restart karna
+docker-compose restart
+47. Docker Compose file se services logs dekhna
+docker-compose logs -f
+48. Docker Compose file se specific service ko run karna        
+docker-compose up -d <service name>
+49. Docker Compose file se specific service ko stop karna   
+docker-compose stop <service name>
+50. Docker Compose file se specific service ko restart karna
+docker-compose restart <service name>
+51. Docker Compose file se specific service ke logs dekhna      
+docker-compose logs -f <service name>
+52. Docker Swarm mode enable karna      
+docker swarm init --advertise-addr <manager node IP>
+53. Docker Swarm mode disable karna 
+
+docker swarm leave --force
+54. Docker Swarm mein node add karna    
+docker swarm join --token <worker join token> <manager node IP>:2377
+55. Docker Swarm mein node remove karna
+docker swarm leave
+56. Docker Swarm mein nodes list dekhna 
+docker node ls
+57. Docker Swarm mein service create karna
+docker service create --name <service name> -p <host port>:<container port> <image name>:<tag>
+58. Docker Swarm mein services list dekhna
+docker service ls
+59. Docker Swarm mein specific service ke details dekhna
+
+docker service ps <service name>
+60. Docker Swarm mein specific service ko scale karna
+docker service scale <service name>=<number of replicas>
+61. Docker Swarm mein specific service ko update karna
+docker service update --image <new image name>:<tag> <service name>
+62. Docker Swarm mein specific service ko delete karna
+docker service rm <service name>
+63. Docker Swarm mein specific node ko promote karna
+docker node promote <node id>
+64. Docker Swarm mein specific node ko demote karna
+docker node demote <node id>
+65. Docker Swarm mein specific node ko remove karna
+docker node rm <node id>
+66. Docker Swarm mein specific node ke details dekhna
+docker node inspect <node id>
+67. Docker Swarm mein specific node ke status dekhna
+docker node ps <node id>
+68. Docker Swarm mein specific node ke labels set karna
+docker node update --label-add <key>=<value> <node id>
+69. Docker Swarm mein specific node ke labels remove karna
+docker node update --label-rm <key> <node id>
+70. Docker Swarm mein specific node ke availability set karna
+docker node update --availability <active|pause|drain> <node id>
+71. Docker Swarm mein specific node ke role set karna
+docker node update --role <manager|worker> <node id>
+72. Docker Swarm mein specific node ke resources set karna
+docker node update --reserve-memory <memory limit> --reserve-cpu <cpu limit> <node id>
+73. Docker Swarm mein specific node ke status dekhna
+docker node inspect <node id> --format '{{.Status}}'
+74. Docker Swarm mein specific node ke description dekhna
+docker node inspect <node id> --format '{{.Description}}'
+75. Docker Swarm mein specific node ke spec dekhna
+docker node inspect <node id> --format '{{.Spec}}'
+76. Docker Swarm mein specific node ke manager status dekhna
+docker node inspect <node id> --format '{{.ManagerStatus}}'
+77. Docker Swarm mein specific node ke version dekhna
+docker node inspect <node id> --format '{{.Version}}'
+78. Docker Swarm mein specific node ke created at dekhna
+docker node inspect <node id> --format '{{.CreatedAt}}'
+79. Docker Swarm mein specific node ke updated at dekhna
+docker node inspect <node id> --format '{{.UpdatedAt}}' 
+80. Docker Swarm mein specific node ke hostname dekhna
+docker node inspect <node id> --format '{{.Description.Hostname}}'
+81. Docker Swarm mein specific node ke platform dekhna
+docker node inspect <node id> --format '{{.Description.Platform}}'
+82. Docker Swarm mein specific node ke resources dekhna
+docker node inspect <node id> --format '{{.Description.Resources}}'     
+83. Docker Swarm mein specific node ke engine dekhna
+docker node inspect <node id> --format '{{.Description.Engine}}'    
+84. Docker Swarm mein specific node ke labels dekhna
+docker node inspect <node id> --format '{{.Spec.Labels}}'
+85. Docker Swarm mein specific node ke availability dekhna
+docker node inspect <node id> --format '{{.Spec.Availability}}'
+86. Docker Swarm mein specific node ke role dekhna
+docker node inspect <node id> --format '{{.Spec.Role}}'     
+87. Docker Swarm mein specific node ke manager status dekhna
+docker node inspect <node id> --format '{{.ManagerStatus}}'
+88. Docker Swarm mein specific node ke reachability dekhna
+docker node inspect <node id> --format '{{.ManagerStatus.Reachability}}'
+89. Docker Swarm mein specific node ke address dekhna
+docker node inspect <node id> --format '{{.ManagerStatus.Addr}}'    
+90. Docker Swarm mein specific node ke leader status dekhna
+docker node inspect <node id> --format '{{.ManagerStatus.Leader}}'  
+91. Docker Swarm mein specific node ke raft status dekhna
+docker node inspect <node id> --format '{{.ManagerStatus.Raft}}'    
+92. Docker Swarm mein specific node ke raft term dekhna
+docker node inspect <node id> --format '{{.ManagerStatus.Raft.Term}}'
+93. Docker Swarm mein specific node ke raft index dekhna
+docker node inspect <node id> --format '{{.ManagerStatus.Raft.Index}}'          
+
+
+94. Docker Swarm mein specific node ke raft commit dekhna
+docker node inspect <node id> --format '{{.ManagerStatus.Raft.Commit}}'         
+95. Docker Swarm mein specific node ke raft applied index dekhna
+docker node inspect <node id> --format '{{.ManagerStatus.Raft.AppliedIndex}}'
